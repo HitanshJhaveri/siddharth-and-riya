@@ -359,35 +359,4 @@
     guestNameInput.focus();
   });
 
-  /* ================= SAVE TO CALENDAR (.ICS DOWNLOAD) ================= */
-  document.getElementById("calendar-btn").addEventListener("click", () => {
-    const ics = [
-      "BEGIN:VCALENDAR",
-      "VERSION:2.0",
-      "PRODID:-//Siddharth and Riya Wedding//Taj Lake Palace Udaipur//EN",
-      "BEGIN:VEVENT",
-      "DTSTART:20271119T083000Z",
-      "DTEND:20271121T180000Z",
-      "SUMMARY:Siddharth & Riya Wedding Celebrations",
-      "LOCATION:Taj Lake Palace, Pichola, Udaipur, Rajasthan 313001, India",
-      "DESCRIPTION:Three days of wedding celebrations for Siddharth & Riya at Taj Lake Palace, Udaipur.",
-      "END:VEVENT",
-      "END:VCALENDAR"
-    ].join("\r\n");
-
-    try {
-      const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "Siddharth-and-Riya-Taj-Lake-Palace-Udaipur.ics";
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
-      showToast("Calendar invite downloaded");
-    } catch (err) {
-      showToast("19–21 Nov 2027 · Taj Lake Palace, Udaipur");
-    }
-  });
 })();
